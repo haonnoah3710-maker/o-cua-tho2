@@ -1,0 +1,74 @@
+Ổ CỦA THỎ — CHẠY TRÊN GITHUB PAGES
+
+Bản này đã tạo sẵn thư mục docs. Không cần nhập lại vào GGAI,
+không cần chạy lệnh build và không dùng Cloud Run để phục vụ web.
+
+CÁCH BẬT WEB
+
+1. Giải nén O-cua-Tho-GitHub-Pages.zip.
+2. Đưa các tệp và thư mục bên trong lên repository GitHub Public.
+   Có thể đặt tên o-cua-tho-pages. Ở gốc repo phải thấy docs, public,
+   pages và package.json; không bọc chúng trong thêm một thư mục.
+3. Mở repo trên GitHub → Settings → Pages.
+4. Source: Deploy from a branch.
+   Branch: main (hoặc nhánh chứa bộ tệp này).
+   Folder: /docs.
+   Bấm Save.
+5. Khi GitHub hiển thị Visit site, mở link đó.
+   Link có dạng https://TEN-GITHUB.github.io/TEN-REPOSITORY/
+
+VÌ CÓ NHIỀU TỆP, ĐƯA LÊN BẰNG GITHUB DESKTOP SẼ DỄ HƠN
+
+- GitHub Desktop → File → New repository → đặt tên → Create repository.
+- Repository → Show in Explorer → chép các tệp đã giải nén vào đây.
+- Điền Summary, ví dụ “Đưa Ổ của Thỏ lên GitHub Pages” → Commit to main.
+- Publish repository → bỏ chọn “Keep this code private” → Publish repository.
+- Sau đó thực hiện Settings → Pages như bước 3–4 ở trên.
+
+ĐỂ ĐĂNG NHẬP GOOGLE / MỞ XƯỞNG
+
+Mở Firebase Console, chọn đúng project ocuatho-archive:
+https://console.firebase.google.com/project/ocuatho-archive/authentication/settings
+Vào Authentication → Settings → Authorized domains → Add domain.
+Thêm TEN-GITHUB.github.io, là tên miền trong Visit site.
+KHÔNG thêm https:// và KHÔNG thêm /TEN-REPOSITORY/.
+Nếu đã có tên miền này thì giữ nguyên.
+Sau đó tải lại web, đăng nhập bằng tài khoản chủ xưởng đang dùng.
+
+CHAR MỚI VẪN DÙNG DỮ LIỆU FIREBASE CŨ
+
+Web đọc cả cms và cms/redesign. Không tạo database mới, không cần nhập
+lại char. Bản sửa không ghi đè hay thay Rules trên database thật.
+Những char/OW đăng sau khi tải ZIP gốc vẫn được lấy trực tiếp từ Firebase.
+KHÔNG nhập kho mẫu hoặc bấm “Lưu toàn bộ nội dung” chỉ để chuyển web.
+Thêm/sửa nội dung qua Xưởng như trước, không cần đưa lại mã lên GitHub.
+
+Bản sao Char/OW được gửi riêng để giữ trên máy. Không đưa bản sao này
+vào repo công khai và không cần khôi phục nó để dùng web mới.
+
+ẢNH, NHẠC VÀ THIẾT BỊ
+
+- Giữ giao diện, ảnh, font, video và nền từ ZIP gốc.
+- Ảnh Drive đọc trực tiếp; ảnh tối ưu Firebase vẫn dùng như trước.
+  File Drive cần mở quyền “Bất kỳ ai có đường liên kết”.
+- Đủ 20 bài nhạc hiện tại nằm trong docs/assets/music, phát từ GitHub.
+- Nhạc Drive mới thêm sau này dùng link tải công khai; nguồn Drive vẫn
+  có thể giới hạn lượt tải hoặc yêu cầu mở quyền chia sẻ.
+- Trình duyệt có thể cần bạn chạm một lần để cho phép phát âm thanh.
+- Bản nháp CHƯA bấm Lưu và đánh dấu trên thiết bị cũ không tự chuyển
+  giữa hai tên miền. Char đã bấm Lưu lên Firebase vẫn dùng chung.
+
+NẾU MUỐN CHỈNH MÃ SAU NÀY
+
+Sửa public rồi chạy npm run build để cập nhật docs trước khi push.
+npm test chạy kiểm tra; npm run dev xem thử bản Pages trên máy.
+Không phải làm các bước này khi chỉ thêm/sửa nội dung qua Xưởng.
+
+ĐÃ KIỂM TRA
+
+Build và 82 kiểm tra tự động; đường dẫn ở gốc và dưới tên repository;
+mở hồ sơ mới từ Firebase, ảnh, nhạc nội bộ và điều hướng trên trình duyệt.
+Không đăng nhập thay bạn hoặc thử ghi dữ liệu lên database thật.
+
+GitHub Pages thay phần phục vụ web. Firebase vẫn là dịch vụ dữ liệu
+và tài khoản; hạn mức và trạng thái Firebase do project cũ quản lý.

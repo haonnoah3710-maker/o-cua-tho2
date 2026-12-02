@@ -1,14 +1,16 @@
 {
   "name": "o-cua-tho",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "private": true,
   "type": "module",
-  "description": "Ổ của Thỏ · Tàng thư, day/night themes and a lightweight Firebase-ready studio.",
+  "description": "Ổ của Thỏ · GitHub Pages, giữ Firebase hiện tại",
   "scripts": {
-    "dev": "node server.mjs",
-    "start": "node server.mjs",
-    "build": "node build.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "dev": "node preview-pages.mjs",
+    "start": "node preview-pages.mjs",
+    "build": "node build-pages.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build:cloud": "node build.mjs",
+    "dev:cloud": "node server.mjs"
   },
   "engines": {
     "node": ">=20"
