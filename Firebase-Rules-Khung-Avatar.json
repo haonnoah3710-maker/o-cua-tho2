@@ -1,0 +1,425 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "interactions": {
+      "$entityId": {
+        ".read": true,
+        "likes": {
+          "$clientId": {
+            ".write": "$clientId.matches(/^d_[A-Za-z0-9_-]{20,80}$/) && ((!data.exists() && newData.val() === true) || (data.exists() && !newData.exists()))",
+            ".validate": "newData.val() === true"
+          }
+        },
+        "comments": {
+          ".indexOn": [
+            "createdAt"
+          ],
+          "$commentId": {
+            ".validate": "newData.hasChildren([\"uid\", \"displayName\", \"comment\", \"createdAt\", \"entityType\", \"entityName\"]) && ((!data.exists() && (!newData.child('ownerUid').exists() || (auth != null && newData.child('ownerUid').isString() && newData.child('ownerUid').val() === auth.uid && ((auth != null && auth.token.firebase.sign_in_provider === 'google.com') || newData.child('displayName').val() === 'Ẩn danh'))) && !newData.child('editedAt').exists()) || (data.exists() && newData.child('editedAt').isNumber())) && (!data.exists() || (newData.child('uid').val() === data.child('uid').val() && newData.child('ownerUid').val() === data.child('ownerUid').val() && newData.child('displayName').val() === data.child('displayName').val() && newData.child('createdAt').val() === data.child('createdAt').val() && newData.child('entityType').val() === data.child('entityType').val() && newData.child('entityName').val() === data.child('entityName').val()))",
+            "uid": {
+              ".validate": "newData.isString() && newData.val().matches(/^d_[A-Za-z0-9_-]{20,80}$/) && (!data.exists() || newData.val() === data.val())"
+            },
+            "ownerUid": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128 && ((!data.exists() && auth != null && newData.val() === auth.uid) || (data.exists() && newData.val() === data.val()))"
+            },
+            "displayName": {
+              ".validate": "(newData.isString() && newData.val().length >= 1 && newData.val().length <= 40) && (!data.exists() || newData.val() === data.val())"
+            },
+            "comment": {
+              ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 800"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber() && ((!data.exists() && (newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000)) || (data.exists() && newData.val() === data.val()))"
+            },
+            "editedAt": {
+              ".validate": "(newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) && newData.parent().child('createdAt').isNumber() && newData.val() >= newData.parent().child('createdAt').val() && (!data.exists() || newData.val() >= data.val())"
+            },
+            "$other": {
+              ".validate": false
+            },
+            "entityType": {
+              ".validate": "(newData.val() === 'character' || newData.val() === 'world') && (!data.exists() || newData.val() === data.val())"
+            },
+            "entityName": {
+              ".validate": "(newData.isString() && newData.val().length >= 1 && newData.val().length <= 120) && (!data.exists() || newData.val() === data.val())"
+            },
+            ".write": "(!data.exists() && newData.exists()) || (data.exists() && newData.exists() && (auth != null && data.child('ownerUid').isString() && data.child('ownerUid').val() === auth.uid)) || (data.exists() && !newData.exists() && ((auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || (auth != null && data.child('ownerUid').isString() && data.child('ownerUid').val() === auth.uid)) && !newData.parent().parent().parent().parent().child('discussionReplies').child('profile').child($entityId).child($commentId).exists())"
+          }
+        }
+      }
+    },
+    "feedback": {
+      ".read": false,
+      "$feedbackId": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['uid','sender','message','createdAt','pageUrl']) && newData.child('uid').isString() && newData.child('uid').val().matches(/^d_[A-Za-z0-9_-]{20,80}$/) && newData.child('sender').isString() && newData.child('sender').val().length >= 1 && newData.child('sender').val().length <= 40 && newData.child('message').isString() && newData.child('message').val().length >= 3 && newData.child('message').val().length <= 1200 && newData.child('createdAt').isNumber() && newData.child('createdAt').val() <= now + 60000 && newData.child('createdAt').val() >= now - 86400000 && newData.child('pageUrl').isString() && newData.child('pageUrl').val().length <= 500"
+      }
+    },
+    "publicNotes": {
+      ".read": true,
+      ".indexOn": [
+        "createdAt"
+      ],
+      "$noteId": {
+        ".write": "auth != null && ((!data.exists() && newData.exists() && (auth != null && auth.token.firebase.sign_in_provider === 'google.com') && newData.child('ownerUid').val() === auth.uid) || (data.exists() && data.child('ownerUid').val() === auth.uid && (!newData.exists() || ((auth != null && auth.token.firebase.sign_in_provider === 'google.com') && newData.child('ownerUid').val() === auth.uid))))",
+        ".validate": "newData.hasChildren(['ownerUid','sender','message','icon','color','createdAt','updatedAt']) && newData.child('ownerUid').val() === auth.uid && newData.child('updatedAt').val() >= newData.child('createdAt').val()",
+        "ownerUid": {
+          ".validate": "newData.isString() && newData.val() === auth.uid"
+        },
+        "sender": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "forWhom": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 1200"
+        },
+        "icon": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+        },
+        "color": {
+          ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}$/)"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) || (data.exists() && newData.val() === data.val()))"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "stats": {
+      ".read": true,
+      "$entityId": {
+        "likes": {
+          ".write": "(auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || (newData.isNumber() && newData.val() >= 0 && ((!data.exists() && newData.val() === 1) || (data.exists() && (newData.val() === data.val() + 1 || newData.val() === data.val() - 1))))",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "launches": {
+          ".write": "(auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || (newData.isNumber() && newData.val() >= 1 && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1)))",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "cms": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com'"
+    },
+    "privateRequests": {
+      ".read": "auth != null && ((auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || (query.orderByChild === 'ownerUid' && query.equalTo === auth.uid))",
+      ".indexOn": [
+        "createdAt",
+        "ownerUid"
+      ],
+      "$requestId": {
+        ".read": "auth != null && ((auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || data.child('ownerUid').val() === auth.uid)",
+        ".write": "(auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || ((auth != null && auth.token.firebase.sign_in_provider === 'google.com') && ((!data.exists() && newData.exists() && newData.child('ownerUid').val() === auth.uid && newData.child('status').val() === 'new') || (data.exists() && !newData.exists() && data.child('ownerUid').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['ownerUid','sender','type','tags','content','status','createdAt','updatedAt']) && newData.child('updatedAt').val() >= newData.child('createdAt').val()",
+        "ownerUid": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128 && (!data.exists() || newData.val() === data.val())"
+        },
+        "sender": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+        },
+        "type": {
+          ".validate": "newData.isString() && (newData.val() === 'character' || newData.val() === 'world' || newData.val() === 'general')"
+        },
+        "tags": {
+          ".validate": "newData.isString() && newData.val().length <= 1000 && newData.val().matches(/^([^,]{1,80}(, [^,]{1,80}){0,11})?$/)"
+        },
+        "content": {
+          ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 6000"
+        },
+        "status": {
+          ".validate": "newData.val() === 'new' || newData.val() === 'read' || newData.val() === 'accepted' || newData.val() === 'doing' || newData.val() === 'done'"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) || (data.exists() && newData.val() === data.val()))"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "ownerActivity": {
+      ".read": "auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com'",
+      ".indexOn": [
+        "createdAt"
+      ],
+      "$activityId": {
+        ".write": "(auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || (!data.exists() && newData.exists() && newData.child('read').val() === false && ((auth == null && newData.child('actorUid').val() === 'guest' && (newData.child('type').val() === 'like' || newData.child('type').val() === 'comment')) || (auth != null && newData.child('actorUid').val() === auth.uid && ((auth != null && auth.token.firebase.sign_in_provider === 'google.com') || newData.child('type').val() === 'like' || newData.child('type').val() === 'comment'))))",
+        ".validate": "newData.hasChildren(['actorUid','actorName','type','targetKind','targetId','targetName','sourceId','createdAt','read']) && ((!data.exists() && newData.child('read').val() === false) || (data.exists() && newData.child('actorUid').val() === data.child('actorUid').val() && newData.child('actorName').val() === data.child('actorName').val() && newData.child('type').val() === data.child('type').val() && newData.child('targetKind').val() === data.child('targetKind').val() && newData.child('targetId').val() === data.child('targetId').val() && newData.child('targetName').val() === data.child('targetName').val() && newData.child('sourceId').val() === data.child('sourceId').val())) && ((newData.child('type').val() === 'request' && newData.child('targetKind').val() === 'requests') || (newData.child('type').val() === 'note' && newData.child('targetKind').val() === 'letters') || ((newData.child('type').val() === 'like' || newData.child('type').val() === 'comment') && (newData.child('targetKind').val() === 'characters' || newData.child('targetKind').val() === 'worlds' || newData.child('targetKind').val() === 'requests')))",
+        "actorUid": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128"
+        },
+        "actorName": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120 && (data.exists() || (auth != null && auth.token.firebase.sign_in_provider === 'google.com') || newData.val() === 'Ẩn danh')"
+        },
+        "type": {
+          ".validate": "newData.val() === 'like' || newData.val() === 'comment' || newData.val() === 'request' || newData.val() === 'note'"
+        },
+        "targetKind": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "targetId": {
+          ".validate": "newData.isString() && newData.val().length <= 150"
+        },
+        "targetName": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "sourceId": {
+          ".validate": "newData.isString() && newData.val().length <= 150"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) || (data.exists() && newData.val() === data.val()))"
+        },
+        "read": {
+          ".validate": "newData.isBoolean()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "profiles": {
+      ".read": true,
+      "$uid": {
+        ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'google.com') && auth.uid === $uid && newData.exists()",
+        ".validate": "newData.hasChildren(['displayName','avatar','createdAt','updatedAt']) && newData.child('updatedAt').val() >= newData.child('createdAt').val()",
+        "displayName": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "avatar": {
+          ".validate": "newData.isString() && newData.val().length <= 180000 && (newData.val() === '' || newData.val().matches(/^data:image\\/(webp|png|jpeg);base64,[A-Za-z0-9+\\/=]+$/) || (newData.val().length <= 2000 && newData.val().beginsWith('https://')))"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) || (data.exists() && newData.val() === data.val()))"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "publicRequests": {
+      ".read": true,
+      ".indexOn": [
+        "createdAt",
+        "ownerUid"
+      ],
+      "$requestId": {
+        ".write": "(auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || ((auth != null && auth.token.firebase.sign_in_provider === 'google.com') && ((!data.exists() && newData.exists() && newData.child('ownerUid').val() === auth.uid && newData.child('status').val() === 'new' && !newData.child('acceptedAt').exists()) || (data.exists() && !newData.exists() && data.child('ownerUid').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['ownerUid','sender','type','tags','content','status','createdAt','updatedAt']) && newData.child('updatedAt').val() >= newData.child('createdAt').val() && (!data.child('acceptedAt').exists() || newData.child('acceptedAt').val() === data.child('acceptedAt').val())",
+        "ownerUid": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128 && (!data.exists() || newData.val() === data.val())"
+        },
+        "sender": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+        },
+        "type": {
+          ".validate": "newData.isString() && (newData.val() === 'character' || newData.val() === 'world' || newData.val() === 'general')"
+        },
+        "tags": {
+          ".validate": "newData.isString() && newData.val().length <= 1000 && newData.val().matches(/^([^,]{1,80}(, [^,]{1,80}){0,11})?$/)"
+        },
+        "content": {
+          ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 6000"
+        },
+        "status": {
+          ".validate": "newData.val() === 'new' || newData.val() === 'read' || newData.val() === 'accepted' || newData.val() === 'doing' || newData.val() === 'done'"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) || (data.exists() && newData.val() === data.val()))"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "acceptedAt": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) || (data.exists() && newData.val() === data.val()))"
+        }
+      }
+    },
+    "requestComments": {
+      "$requestId": {
+        ".read": "root.child('publicRequests').child($requestId).exists()",
+        ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'google.com') && !newData.exists() && ((auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || root.child('publicRequests').child($requestId).child('ownerUid').val() === auth.uid) && !newData.parent().parent().child('publicRequests').child($requestId).exists()",
+        ".indexOn": [
+          "createdAt"
+        ],
+        "$commentId": {
+          ".validate": "newData.hasChildren([\"uid\", \"displayName\", \"comment\", \"createdAt\"]) && ((!data.exists() && (!newData.child('ownerUid').exists() || (auth != null && newData.child('ownerUid').isString() && newData.child('ownerUid').val() === auth.uid && ((auth != null && auth.token.firebase.sign_in_provider === 'google.com') || newData.child('displayName').val() === 'Ẩn danh'))) && !newData.child('editedAt').exists()) || (data.exists() && newData.child('editedAt').isNumber())) && (!data.exists() || (newData.child('uid').val() === data.child('uid').val() && newData.child('ownerUid').val() === data.child('ownerUid').val() && newData.child('displayName').val() === data.child('displayName').val() && newData.child('createdAt').val() === data.child('createdAt').val()))",
+          "uid": {
+            ".validate": "newData.isString() && newData.val().matches(/^d_[A-Za-z0-9_-]{20,80}$/) && (!data.exists() || newData.val() === data.val())"
+          },
+          "ownerUid": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128 && ((!data.exists() && auth != null && newData.val() === auth.uid) || (data.exists() && newData.val() === data.val()))"
+          },
+          "displayName": {
+            ".validate": "(newData.isString() && newData.val().length >= 1 && newData.val().length <= 40) && (!data.exists() || newData.val() === data.val())"
+          },
+          "comment": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 800"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && ((!data.exists() && (newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000)) || (data.exists() && newData.val() === data.val()))"
+          },
+          "editedAt": {
+            ".validate": "(newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) && newData.parent().child('createdAt').isNumber() && newData.val() >= newData.parent().child('createdAt').val() && (!data.exists() || newData.val() >= data.val())"
+          },
+          "$other": {
+            ".validate": false
+          },
+          ".write": "(root.child('publicRequests').child($requestId).exists() && !data.exists() && newData.exists()) || (data.exists() && newData.exists() && (root.child('publicRequests').child($requestId).exists()) && (auth != null && data.child('ownerUid').isString() && data.child('ownerUid').val() === auth.uid)) || (data.exists() && !newData.exists() && ((auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || (auth != null && data.child('ownerUid').isString() && data.child('ownerUid').val() === auth.uid)) && !newData.parent().parent().parent().child('discussionReplies').child('request').child($requestId).child($commentId).exists())"
+        }
+      }
+    },
+    "discussionReplies": {
+      "$scope": {
+        "$entityId": {
+          ".read": "$scope === 'profile' || ($scope === 'request' && root.child('publicRequests').child($entityId).exists())",
+          ".write": "$scope === 'request' && !newData.exists() && ((auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || ((auth != null && auth.token.firebase.sign_in_provider === 'google.com') && root.child('publicRequests').child($entityId).child('ownerUid').val() === auth.uid)) && !newData.parent().parent().parent().child('publicRequests').child($entityId).exists()",
+          "$parentId": {
+            ".indexOn": [
+              "createdAt"
+            ],
+            "$replyId": {
+              ".write": "(!data.exists() && newData.exists() && (($scope === 'profile' && root.child('interactions').child($entityId).child('comments').child($parentId).exists()) || ($scope === 'request' && root.child('requestComments').child($entityId).child($parentId).exists() && root.child('publicRequests').child($entityId).exists()))) || (data.exists() && newData.exists() && (auth != null && data.child('ownerUid').isString() && data.child('ownerUid').val() === auth.uid)) || (data.exists() && !newData.exists() && ((auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || (auth != null && data.child('ownerUid').isString() && data.child('ownerUid').val() === auth.uid)))",
+              ".validate": "(!data.exists() && (newData.hasChildren(['ownerUid','displayName','comment','uid','scope','entityId','parentId','replyToId','recipientUid','replyToName','targetKind','targetId','createdAt']) && ((auth != null && newData.child('ownerUid').val() === auth.uid && ((auth != null && auth.token.firebase.sign_in_provider === 'google.com') || newData.child('displayName').val() === 'Ẩn danh')) || (!(auth != null && auth.token.firebase.sign_in_provider === 'google.com') && newData.child('ownerUid').val() === '' && newData.child('displayName').val() === 'Ẩn danh')) && newData.child('scope').val() === $scope && newData.child('entityId').val() === $entityId && newData.child('parentId').val() === $parentId && ((newData.child('replyToId').val() === '' && (($scope === 'profile' && ((root.child('interactions').child($entityId).child('comments').child($parentId).child('ownerUid').exists() && newData.child('recipientUid').val() === root.child('interactions').child($entityId).child('comments').child($parentId).child('ownerUid').val()) || (!root.child('interactions').child($entityId).child('comments').child($parentId).child('ownerUid').exists() && newData.child('recipientUid').val() === ''))) || ($scope === 'request' && ((root.child('requestComments').child($entityId).child($parentId).child('ownerUid').exists() && newData.child('recipientUid').val() === root.child('requestComments').child($entityId).child($parentId).child('ownerUid').val()) || (!root.child('requestComments').child($entityId).child($parentId).child('ownerUid').exists() && newData.child('recipientUid').val() === ''))))) || (newData.child('replyToId').val() !== '' && root.child('discussionReplies').child($scope).child($entityId).child($parentId).child(newData.child('replyToId').val()).exists() && newData.child('recipientUid').val() === root.child('discussionReplies').child($scope).child($entityId).child($parentId).child(newData.child('replyToId').val()).child('ownerUid').val())) && (($scope === 'request' && newData.child('targetKind').val() === 'requests' && newData.child('targetId').val() === $entityId) || ($scope === 'profile' && (newData.child('targetKind').val() === 'characters' || newData.child('targetKind').val() === 'worlds')))) && !newData.child('editedAt').exists()) || (data.exists() && newData.hasChildren([\"ownerUid\", \"displayName\", \"uid\", \"scope\", \"entityId\", \"parentId\", \"replyToId\", \"recipientUid\", \"replyToName\", \"targetKind\", \"targetId\", \"createdAt\", \"comment\", \"editedAt\"]) && newData.child('ownerUid').val() === data.child('ownerUid').val() && newData.child('displayName').val() === data.child('displayName').val() && newData.child('uid').val() === data.child('uid').val() && newData.child('scope').val() === data.child('scope').val() && newData.child('entityId').val() === data.child('entityId').val() && newData.child('parentId').val() === data.child('parentId').val() && newData.child('replyToId').val() === data.child('replyToId').val() && newData.child('recipientUid').val() === data.child('recipientUid').val() && newData.child('replyToName').val() === data.child('replyToName').val() && newData.child('targetKind').val() === data.child('targetKind').val() && newData.child('targetId').val() === data.child('targetId').val() && newData.child('createdAt').val() === data.child('createdAt').val())",
+              "uid": {
+                ".validate": "newData.isString() && newData.val().matches(/^d_[A-Za-z0-9_-]{20,80}$/)"
+              },
+              "ownerUid": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 128"
+              },
+              "displayName": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+              },
+              "comment": {
+                ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 800"
+              },
+              "scope": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 10"
+              },
+              "entityId": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 256"
+              },
+              "parentId": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 150"
+              },
+              "replyToId": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 150"
+              },
+              "recipientUid": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 128"
+              },
+              "replyToName": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+              },
+              "targetKind": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+              },
+              "targetId": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 150"
+              },
+              "createdAt": {
+                ".validate": "newData.isNumber() && ((!data.exists() && (newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000)) || (data.exists() && newData.val() === data.val()))"
+              },
+              "$other": {
+                ".validate": false
+              },
+              "editedAt": {
+                ".validate": "(newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) && newData.parent().child('createdAt').isNumber() && newData.val() >= newData.parent().child('createdAt').val() && (!data.exists() || newData.val() >= data.val())"
+              }
+            },
+            ".write": "($scope === 'profile' || $scope === 'request') && !newData.exists() && ($scope === 'request' ? root.child('requestComments').child($entityId).child($parentId) : root.child('interactions').child($entityId).child('comments').child($parentId)).exists() && ((auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') || (auth != null && ($scope === 'request' ? root.child('requestComments').child($entityId).child($parentId) : root.child('interactions').child($entityId).child('comments').child($parentId)).child('ownerUid').val() === auth.uid)) && !($scope === 'request' ? newData.parent().parent().parent().parent().child('requestComments').child($entityId).child($parentId) : newData.parent().parent().parent().parent().child('interactions').child($entityId).child('comments').child($parentId)).exists()"
+          }
+        }
+      }
+    },
+    "privateMail": {
+      "$uid": {
+        ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'google.com') && auth.uid === $uid",
+        ".indexOn": [
+          "createdAt"
+        ],
+        "$mailId": {
+          ".write": "!data.exists() && newData.exists() && ((auth != null && newData.child('fromUid').val() === auth.uid && ((auth != null && auth.token.firebase.sign_in_provider === 'google.com') || newData.child('fromName').val() === 'Ẩn danh')) || (!(auth != null && auth.token.firebase.sign_in_provider === 'google.com') && newData.child('fromUid').val() === 'guest' && newData.child('fromName').val() === 'Ẩn danh')) && newData.child('read').val() === false && (auth == null || auth.uid !== $uid) && ((newData.child('type').val() === 'reply' && newData.child('sourceId').val().length >= 1 && ((auth != null && newData.parent().parent().parent().child('discussionReplies').child(newData.child('scope').val()).child(newData.child('entityId').val()).child(newData.child('parentId').val()).child(newData.child('sourceId').val()).child('ownerUid').val() === auth.uid && newData.child('fromUid').val() === auth.uid) || (!(auth != null && auth.token.firebase.sign_in_provider === 'google.com') && newData.parent().parent().parent().child('discussionReplies').child(newData.child('scope').val()).child(newData.child('entityId').val()).child(newData.child('parentId').val()).child(newData.child('sourceId').val()).child('ownerUid').val() === '' && newData.child('fromUid').val() === 'guest')) && newData.parent().parent().parent().child('discussionReplies').child(newData.child('scope').val()).child(newData.child('entityId').val()).child(newData.child('parentId').val()).child(newData.child('sourceId').val()).child('recipientUid').val() === $uid && newData.parent().parent().parent().child('discussionReplies').child(newData.child('scope').val()).child(newData.child('entityId').val()).child(newData.child('parentId').val()).child(newData.child('sourceId').val()).child('createdAt').val() === newData.child('createdAt').val() && newData.parent().parent().parent().child('discussionReplies').child(newData.child('scope').val()).child(newData.child('entityId').val()).child(newData.child('parentId').val()).child(newData.child('sourceId').val()).child('targetId').val() === newData.child('targetId').val() && newData.parent().parent().parent().child('discussionReplies').child(newData.child('scope').val()).child(newData.child('entityId').val()).child(newData.child('parentId').val()).child(newData.child('sourceId').val()).child('targetKind').val() === newData.child('targetKind').val() && $mailId === 'reply_' + newData.child('sourceId').val()) || (newData.child('type').val() === 'requestAccepted' && (auth != null && auth.token.email === 'haonnoah3710@gmail.com' && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com') && newData.child('scope').val() === 'request' && newData.child('targetKind').val() === 'requests' && newData.parent().parent().parent().child('publicRequests').child(newData.child('targetId').val()).child('ownerUid').val() === $uid && newData.parent().parent().parent().child('publicRequests').child(newData.child('targetId').val()).child('acceptedAt').val() === newData.child('createdAt').val() && !root.child('publicRequests').child(newData.child('targetId').val()).child('acceptedAt').exists() && $mailId === 'accepted_' + newData.child('targetId').val()))",
+          ".validate": "newData.hasChildren(['type','scope','fromUid','fromName','targetKind','targetId','entityId','parentId','sourceId','targetName','createdAt','read'])",
+          "type": {
+            ".validate": "(newData.isString() && newData.val().length <= 30) && (!data.exists() || newData.val() === data.val())"
+          },
+          "scope": {
+            ".validate": "(newData.isString() && newData.val().length <= 10) && (!data.exists() || newData.val() === data.val())"
+          },
+          "fromUid": {
+            ".validate": "(newData.isString() && newData.val().length <= 128) && (!data.exists() || newData.val() === data.val())"
+          },
+          "fromName": {
+            ".validate": "(newData.isString() && newData.val().length <= 40) && (!data.exists() || newData.val() === data.val())"
+          },
+          "targetKind": {
+            ".validate": "(newData.isString() && newData.val().length <= 30) && (!data.exists() || newData.val() === data.val())"
+          },
+          "targetId": {
+            ".validate": "(newData.isString() && newData.val().length <= 150) && (!data.exists() || newData.val() === data.val())"
+          },
+          "entityId": {
+            ".validate": "(newData.isString() && newData.val().length <= 256) && (!data.exists() || newData.val() === data.val())"
+          },
+          "parentId": {
+            ".validate": "(newData.isString() && newData.val().length <= 150) && (!data.exists() || newData.val() === data.val())"
+          },
+          "sourceId": {
+            ".validate": "(newData.isString() && newData.val().length <= 150) && (!data.exists() || newData.val() === data.val())"
+          },
+          "targetName": {
+            ".validate": "(newData.isString() && newData.val().length <= 120) && (!data.exists() || newData.val() === data.val())"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && ((!data.exists() && newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 86400000) || (data.exists() && newData.val() === data.val()))"
+          },
+          "read": {
+            ".write": "auth != null && auth.uid === $uid && data.parent().exists() && newData.isBoolean()",
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "profileFrames": {
+      ".read": true,
+      "$uid": {
+        ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'google.com') && auth.uid === $uid && newData.exists()",
+        ".validate": "newData.hasChildren(['frameId', 'updatedAt'])",
+        "frameId": {
+          ".validate": "newData.isString() && newData.val().length <= 80 && (newData.val() === '' || newData.val() === 'usagi-fan' || (newData.val().matches(/^[A-Za-z0-9_-]{1,80}$/) && root.child('cms/redesign/avatarFrames').child(newData.val()).exists()))"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 60000 && newData.val() >= now - 86400000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
+

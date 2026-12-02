@@ -2,16 +2,16 @@
 
 CẬP NHẬT WEBSITE
 
-1. Giải nén O-cua-Tho-Cap-nhat-Khung-Avatar.zip.
-2. Chép các tệp/thư mục bên trong vào thư mục repo o-cua-tho2 đang dùng.
-   Chọn thay thế các tệp trùng tên; giữ nguyên docs, public và assets bên trong.
-   Đây là bản cập nhật nhỏ: không xóa các file nhạc/ảnh/video đang có.
+1. Dùng BẢN ĐẦY ĐỦ O-cua-Tho-GitHub-Pages.zip.
+2. Chép TẤT CẢ tệp và thư mục bên trong vào gốc repo o-cua-tho2.
+   Chọn thay thế tệp trùng tên. Đây là bản đầy đủ, có cả nhạc/ảnh/font.
 3. GitHub Desktop → Commit to main → Push origin.
    GitHub Pages tiếp tục dùng main /docs như hiện tại.
+   Hướng dẫn chi tiết nằm trong HUONG-DAN.txt.
 
 CẬP NHẬT FIREBASE MỘT LẦN
 
-1. Mở file Firebase-Rules-Khung-Avatar.json gửi riêng bằng Notepad.
+1. Mở file Firebase-Rules-Khung-Avatar.json có sẵn trong ZIP bằng Notepad.
 2. Vào Firebase project ocuatho-archive → Realtime Database → Rules.
 3. Sao chép toàn bộ nội dung JSON trong file, thay toàn bộ nội dung ô Rules.
 4. Bấm Publish. Đây là file QUYỀN, không phải dữ liệu để Import JSON.

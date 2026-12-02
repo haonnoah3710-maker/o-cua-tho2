@@ -6,11 +6,11 @@ Bản đầy đủ đã chuyển từ gói GitHub → GGAI sang xuất bản tr�
 
 Đưa bộ này lên repository Public, rồi chọn **Settings → Pages → Deploy from a branch → main → /docs → Save**. Không cần nhập lại vào Google AI Studio hay cài npm. Hướng dẫn từng bước và cách dùng GitHub Desktop nằm trong `HUONG-DAN.txt`.
 
-Để đăng nhập Google và vào Xưởng, thêm tên miền `TEN-GITHUB.github.io` trong **Firebase Authentication → Settings → Authorized domains**. Giữ Firebase config và Rules hiện tại.
+Để đăng nhập Google và vào Xưởng, thêm tên miền `TEN-GITHUB.github.io` trong **Firebase Authentication → Settings → Authorized domains**. Giữ Firebase config hiện tại. Rules cho khung avatar có sẵn trong `Firebase-Rules-Khung-Avatar.json`; chỉ Publish một lần nếu chưa cập nhật.
 
 ## Dữ liệu và media
 
-- `docs/` là bản xuất bản đã tạo sẵn; `public/` giữ nguyên nguồn của ZIP gốc. Bộ chuyển đổi không ghi dữ liệu hay thay Rules Firebase.
+- `docs/` là bản xuất bản đã tạo sẵn; `public/` chứa mã nguồn hiện tại, đã tích hợp khung avatar. Bộ chuyển đổi không ghi dữ liệu hay thay Rules Firebase.
 - Char và OW mới được đọc trực tiếp từ Firebase. Không tạo database mới hoặc nhập kho mẫu để chuyển web.
 - Ảnh Drive dùng nguồn trực tiếp; ảnh tối ưu tiếp tục lấy từ Firebase.
 - Đã đóng gói đủ 20 bài nhạc hiện tại trong `docs/assets/music/`. Nhạc không gọi máy chủ GGAI cũ. Nhạc Drive thêm sau này dùng link tải công khai, tùy quyền chia sẻ và giới hạn của Drive.
@@ -44,4 +44,4 @@ Chủ web mở **Xưởng → Khung avatar** để thêm từ Drive hoặc tải
 
 Ảnh Usagi mẫu 736 × 736 px được giữ nguyên trong nguồn. Công cụ chạy Canvas trên trình duyệt, xóa vùng trắng nối với mép và vùng trắng trong lòng khung, giữ phần trắng được nét viền bao kín. PNG/WebP trong suốt có thể dùng nguyên bản. Đây không phải tách nền AI cho ảnh nhiều màu. Xem trước trước khi lưu; có thể xử lý lại từ ảnh gốc và điều chỉnh mức xóa.
 
-Cần xuất bản Rules mới trước khi người dùng lưu lựa chọn. File Rules đầy đủ được gửi riêng, chỉ thêm nhánh `profileFrames`, giữ các nhánh hiện có. Không thêm trường lạ vào `profiles`. Gói cập nhật nhỏ và hướng dẫn nằm trong `CAP-NHAT-KHUNG-AVATAR.txt`. Các thử nghiệm chọn/lưu/ẩn/thêm khung dùng adapter cục bộ, không ghi dữ liệu lên Firebase thật.
+Cần xuất bản Rules mới trước khi người dùng lưu lựa chọn. File Rules đầy đủ có sẵn trong ZIP, chỉ thêm nhánh `profileFrames`, giữ các nhánh hiện có. Không thêm trường lạ vào `profiles`. Đây là gói đầy đủ, không cần ghép bản cập nhật cũ; cách chép vào repo hiện tại nằm trong `HUONG-DAN.txt`. Các thử nghiệm chọn/lưu/ẩn/thêm khung dùng adapter cục bộ, không ghi dữ liệu lên Firebase thật.
