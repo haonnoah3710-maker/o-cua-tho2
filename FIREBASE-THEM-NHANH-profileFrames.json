@@ -1,0 +1,18 @@
+{
+  "profileFrames": {
+    ".read": true,
+    "$uid": {
+      ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'google.com') && auth.uid === $uid && newData.exists()",
+      ".validate": "newData.hasChildren(['frameId', 'updatedAt'])",
+      "frameId": {
+        ".validate": "newData.isString() && newData.val().length <= 80 && (newData.val() === '' || newData.val() === 'usagi-fan' || (newData.val().matches(/^[A-Za-z0-9_-]{1,80}$/) && root.child('cms/redesign/avatarFrames').child(newData.val()).exists()))"
+      },
+      "updatedAt": {
+        ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 60000 && newData.val() >= now - 86400000"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  }
+}

@@ -54,6 +54,7 @@ async function visit(directory) {
         text=replaceOnce(text,"function entityHref(k,r){return '/'+(k==='worlds'?'world':'char')+'/'+encodeURIComponent(entitySlug(r))+'/'}","function entityHref(k,r){return P.url('/'+(k==='worlds'?'world':'char')+'/'+encodeURIComponent(entitySlug(r))+'/')}");
         // Only browser route parsing changes; Firebase paths remain byte-for-byte intact.
         text=text.replaceAll('new URL(href,location.href)','new URL(P.url(href),document.baseURI)');
+        text=text.replaceAll('href="${href}"','href="${P.url(href)}"');
         text=replaceOnce(text,"const path=url.pathname.replace(","const path=P.path(url.pathname).replace(");
         text=replaceOnce(text,"const studioPath=url.pathname.replace(","const studioPath=P.path(url.pathname).replace(");
         text=replaceOnce(text,"const match=url.pathname.match(","const match=P.path(url.pathname).match(");

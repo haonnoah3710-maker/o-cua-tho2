@@ -1,0 +1,56 @@
+Ổ CỦA THỎ — CẬP NHẬT KHUNG AVATAR
+
+CẬP NHẬT WEBSITE
+
+1. Giải nén O-cua-Tho-Cap-nhat-Khung-Avatar.zip.
+2. Chép các tệp/thư mục bên trong vào thư mục repo o-cua-tho2 đang dùng.
+   Chọn thay thế các tệp trùng tên; giữ nguyên docs, public và assets bên trong.
+   Đây là bản cập nhật nhỏ: không xóa các file nhạc/ảnh/video đang có.
+3. GitHub Desktop → Commit to main → Push origin.
+   GitHub Pages tiếp tục dùng main /docs như hiện tại.
+
+CẬP NHẬT FIREBASE MỘT LẦN
+
+1. Mở file Firebase-Rules-Khung-Avatar.json gửi riêng bằng Notepad.
+2. Vào Firebase project ocuatho-archive → Realtime Database → Rules.
+3. Sao chép toàn bộ nội dung JSON trong file, thay toàn bộ nội dung ô Rules.
+4. Bấm Publish. Đây là file QUYỀN, không phải dữ liệu để Import JSON.
+5. Quay lại web, Ctrl + F5 và thử chọn/lưu khung.
+
+File Rules đã ghép từ bản bạn gửi, thêm nhánh profileFrames. Các nhánh
+char, CMS, hồ sơ, bình luận, request và thư riêng được giữ lại. Không cần
+đổi Authorized domains lần nữa hoặc tạo database mới. Không cần đưa file
+Rules lên repository để web hoạt động.
+
+NGƯỜI DÙNG CHỌN KHUNG
+
+Bấm avatar tài khoản → ngay cửa sổ “Chào…” có Chọn khung avatar.
+Bấm một khung để xem thử trên avatar phía trên → Lưu khung avatar.
+Chọn Không khung để bỏ khung. Ảnh avatar gốc vẫn giữ nguyên.
+Khung áp dụng cho avatar công khai ở bình luận, lời nhắn và tài khoản.
+
+BẠN THÊM KHUNG TRONG XƯỞNG
+
+Xưởng → Khung avatar → Thêm khung mới.
+Điền tên, dán link ảnh Drive công khai → Mở ảnh từ link, hoặc Tải ảnh từ máy.
+Ảnh Drive cần chia sẻ “Bất kỳ ai có đường liên kết”.
+
+- Ảnh có nền trắng như mẫu: giữ bật Tự xóa nền trắng.
+- PNG/WebP đã trong suốt: có thể tắt xóa nền để giữ nguyên.
+- Xử lý lại ảnh gốc để thử mức xóa khác trước khi lưu.
+- Căn kích thước avatar trong khung, dịch trái/phải, lên/xuống.
+- Xem ô nền caro: vùng caro là phần đã trong suốt.
+- Bấm Lưu khung vào Xưởng để người dùng có thể chọn.
+- Chỉnh sửa hoặc Ẩn/Hiện khung ngay trong danh sách của Xưởng.
+
+Có sẵn Usagi fan từ ảnh bạn gửi, kích thước gốc 736 × 736 px. Avatar
+được căn thử ở 84% khung và có thể chỉnh lại trong Xưởng. Có thể ẩn mẫu.
+Khung mới lưu trực tiếp lên Firebase, không cần push code lại.
+
+Công cụ xóa nền xử lý vùng trắng nối với mép hoặc lòng khung; không tự
+tách phông nhiều màu của ảnh chụp. Không gọi API AI hay cần Cloud Run.
+Nếu một nguồn ảnh ngoài không cho xử lý, tải file về rồi chọn từ máy.
+
+Sao lưu JSON trong Xưởng có kèm các định nghĩa khung đã lưu để khôi phục.
+Đã chạy 88 kiểm tra tự động và thử giao diện với tài khoản mô phỏng
+người dùng/chủ xưởng; không thử ghi lên database thật của bạn.

@@ -468,10 +468,10 @@ html[data-theme=night] .post-airmail{background:repeating-linear-gradient(130deg
 function studioLinkMarkup(){return `<a class="studio-link" href="/studio/" aria-label="Xưởng của Thỏ" title="Xưởng của Thỏ"><svg class="studio-key" viewBox="0 0 28 36" aria-hidden="true"><path d="M13 15c-6-3-8-8-4-10 2-1 4 0 4 2 0-2 3-3 5-2 4 2 1 7-5 10ZM13 15v14l4 3m-4-8h5v4h-5M8 3 6 1M18 3l2-2M5 11H2m21 0h3"/><path d="m20 18 1.5-3 1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5Z"/></svg><span class="studio-label">Xưởng của Thỏ</span><span class="studio-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M4 4h8v8"/></svg></span><i class="studio-glint" aria-hidden="true"></i></a>`}
 let accountModulePromise=null;
 function loadAccountModule(){
- if(!$('#social-style')){const css=document.createElement('link');css.id='social-style';css.rel='stylesheet';css.href='/assets/social.css?v=20261020-comments2';document.head.append(css)}
+ if(!$('#social-style')){const css=document.createElement('link');css.id='social-style';css.rel='stylesheet';css.href='/assets/social.css?v=20261203-frames1';document.head.append(css)}
  if(typeof getAccountConnection==='function')return Promise.resolve();
  if(accountModulePromise)return accountModulePromise;
- accountModulePromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/assets/account.js?v=20261020-comments2';script.onload=resolve;script.onerror=()=>{accountModulePromise=null;script.remove();reject(new Error('Chưa tải được phần tài khoản. Bạn thử lại nhé.'))};document.head.append(script)});return accountModulePromise;
+ accountModulePromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/assets/account.js?v=20261203-frames1';script.onload=resolve;script.onerror=()=>{accountModulePromise=null;script.remove();reject(new Error('Chưa tải được phần tài khoản. Bạn thử lại nhé.'))};document.head.append(script)});return accountModulePromise;
 }
 async function needGoogleAccount(reason,after){await loadAccountModule();return requireGoogleAccount(reason,after)}
 function reportActivity(type,info){loadAccountModule().then(()=>emitOwnerActivity(type,info)).catch(()=>{})}
@@ -534,7 +534,7 @@ function loadStudioModule(){
  if(typeof studio==='function')return Promise.resolve();
  if(studioModulePromise)return studioModulePromise;
  studioModulePromise=new Promise((resolve,reject)=>{
-  const script=document.createElement('script');script.src='/assets/studio.js?v=20261027-usagi2';
+  const script=document.createElement('script');script.src='/assets/studio.js?v=20261203-frames1';
   script.onload=()=>{if(typeof studio==='function')resolve();else{studioModulePromise=null;script.remove();reject(Error('Chưa mở được xưởng. Bạn bấm lại nhé.'))}};
   script.onerror=()=>{studioModulePromise=null;script.remove();reject(Error('Chưa tải được xưởng. Kiểm tra mạng rồi bấm lại nhé.'))};
   document.head.append(script);

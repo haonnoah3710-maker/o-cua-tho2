@@ -1,4 +1,4 @@
-# Ổ của Thỏ — GitHub Pages
+# Ổ của Thỏ — GitHub Pages 2.6.0
 
 Bản đầy đủ đã chuyển từ gói GitHub → GGAI sang xuất bản trực tiếp bằng GitHub Pages. Giữ giao diện, Xưởng, ảnh, phông chữ, nền và video. Nội dung vẫn dùng Firebase project `ocuatho-archive`, cả hai nguồn `cms` và `cms/redesign`.
 
@@ -32,6 +32,16 @@ npm test
 
 Sau khi sửa giao diện trong `public/`, build lại rồi push `docs/`. Chỉnh nội dung qua Xưởng không cần build. `build-pages.mjs` chuyển đường dẫn và giữ âm thanh đã đóng gói. `pages/pages-runtime.js` xử lý gốc repository và media trực tiếp. `preview-pages.mjs` phục vụ bản tĩnh ở gốc hoặc `/preview-repo/`. `server.mjs` giữ làm tham khảo máy chủ cũ; Pages không chạy nó.
 
-Đã chạy build, 82 kiểm tra tự động và mở thử bằng trình duyệt với Firebase hiện tại; tải được các hồ sơ mới và phát nhạc tĩnh. Chưa kiểm tra đăng nhập bằng tài khoản chủ xưởng hay ghi dữ liệu thật. Tên miền GitHub mới cần được thêm trong tài khoản Firebase của chủ web.
+Đã chạy build, 88 kiểm tra tự động và mở thử bằng trình duyệt với Firebase hiện tại; tải được các hồ sơ mới và phát nhạc tĩnh. Chưa kiểm tra đăng nhập bằng tài khoản chủ xưởng hay ghi dữ liệu thật. Tên miền GitHub mới cần được thêm trong tài khoản Firebase của chủ web.
 
 GitHub Pages thay phần phục vụ website. Firebase vẫn cần còn hoạt động theo hạn mức và trạng thái của project hiện có.
+
+## Khung avatar
+
+Người dùng chọn khung ngay trong cửa sổ tài khoản “Chào…”, xem thử trên avatar và bấm Lưu khung avatar. Có lựa chọn Không khung; ảnh avatar gốc không bị ghép đè. Lựa chọn được lưu riêng ở `profileFrames/<uid>` và đọc công khai để hiển thị trong bình luận, lời nhắn và các khu vực dùng avatar.
+
+Chủ web mở **Xưởng → Khung avatar** để thêm từ Drive hoặc tải file, xóa vùng nền trắng, chỉnh kích thước/vị trí avatar, sửa và ẩn/hiện khung. Khung đã xử lý được lưu trong `cms/redesign/avatarFrames` theo quyền CMS chỉ dành cho chủ web. Thêm khung sau này không cần đưa lại mã lên GitHub.
+
+Ảnh Usagi mẫu 736 × 736 px được giữ nguyên trong nguồn. Công cụ chạy Canvas trên trình duyệt, xóa vùng trắng nối với mép và vùng trắng trong lòng khung, giữ phần trắng được nét viền bao kín. PNG/WebP trong suốt có thể dùng nguyên bản. Đây không phải tách nền AI cho ảnh nhiều màu. Xem trước trước khi lưu; có thể xử lý lại từ ảnh gốc và điều chỉnh mức xóa.
+
+Cần xuất bản Rules mới trước khi người dùng lưu lựa chọn. File Rules đầy đủ được gửi riêng, chỉ thêm nhánh `profileFrames`, giữ các nhánh hiện có. Không thêm trường lạ vào `profiles`. Gói cập nhật nhỏ và hướng dẫn nằm trong `CAP-NHAT-KHUNG-AVATAR.txt`. Các thử nghiệm chọn/lưu/ẩn/thêm khung dùng adapter cục bộ, không ghi dữ liệu lên Firebase thật.
